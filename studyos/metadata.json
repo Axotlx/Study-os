@@ -1,0 +1,6 @@
+{
+  "name": "StudyOS",
+  "description": "A personal productivity operating system for students uniting tasks, subjects, Pomodoro focus sessions, and study analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

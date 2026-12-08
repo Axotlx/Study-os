@@ -1,0 +1,402 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Personalised workspace preferences, appearance tokens, and daily study targets for a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Student display name used in personalised dashboard greeting.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI color theme.",
+          "enum": [
+            "system",
+            "paper",
+            "sage",
+            "latte",
+            "ocean",
+            "lavender",
+            "midnight",
+            "aurora",
+            "contrast-light",
+            "contrast-dark",
+            "light",
+            "dark"
+          ]
+        },
+        "lastLightTheme": {
+          "type": "string",
+          "description": "Last selected light theme for quick toggle.",
+          "enum": ["paper", "sage", "latte", "ocean", "lavender", "contrast-light"]
+        },
+        "lastDarkTheme": {
+          "type": "string",
+          "description": "Last selected dark theme for quick toggle.",
+          "enum": ["midnight", "aurora", "contrast-dark"]
+        },
+        "density": {
+          "type": "string",
+          "description": "UI spacing density preference.",
+          "enum": ["comfortable", "compact"]
+        },
+        "motionPref": {
+          "type": "string",
+          "description": "Motion preference overriding or following OS reduced motion.",
+          "enum": ["system", "reduced", "full"]
+        },
+        "textSize": {
+          "type": "string",
+          "description": "Base typography scale.",
+          "enum": ["normal", "large"]
+        },
+        "ambientSound": {
+          "type": "string",
+          "description": "Optional ambient sound played during active focus sessions.",
+          "enum": ["off", "rain", "cafe", "whitenoise"]
+        },
+        "completionChime": {
+          "type": "boolean",
+          "description": "Whether to play a subtle chime when a focus or break session completes."
+        },
+        "gamificationEnabled": {
+          "type": "boolean",
+          "description": "Whether XP levels and rank badges are displayed."
+        },
+        "dailyTaskGoal": {
+          "type": "integer",
+          "description": "Daily target count of completed tasks (1-30)."
+        },
+        "dailyFocusMinutesGoal": {
+          "type": "integer",
+          "description": "Daily target minutes of focused study (15-720)."
+        },
+        "focusDurationMinutes": {
+          "type": "integer",
+          "description": "Pomodoro focus interval in minutes (5-120)."
+        },
+        "breakDurationMinutes": {
+          "type": "integer",
+          "description": "Pomodoro short break interval in minutes (1-45)."
+        },
+        "longBreakDurationMinutes": {
+          "type": "integer",
+          "description": "Pomodoro long break interval in minutes (5-60)."
+        },
+        "sessionsBeforeLongBreak": {
+          "type": "integer",
+          "description": "Focus sessions completed before a long break (2-8)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last preference update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "theme",
+        "dailyTaskGoal",
+        "dailyFocusMinutesGoal",
+        "focusDurationMinutes",
+        "breakDurationMinutes",
+        "longBreakDurationMinutes",
+        "sessionsBeforeLongBreak",
+        "updatedAt"
+      ]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic course or subject tracked inside StudyOS.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner user UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Subject or course title.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "code": {
+          "type": "string",
+          "description": "Short course code (e.g. CS301).",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "color": {
+          "type": "string",
+          "description": "Non-status subject hue token.",
+          "enum": [
+            "indigo",
+            "sky",
+            "violet",
+            "fuchsia",
+            "cyan",
+            "slate",
+            "rosewood",
+            "teal",
+            "emerald",
+            "amber",
+            "rose"
+          ]
+        },
+        "icon": {
+          "type": "string",
+          "description": "Subject identity icon key.",
+          "enum": ["code", "sigma", "brain", "landmark", "flask", "book", "calculator", "globe"]
+        },
+        "weeklyTargetMinutes": {
+          "type": "integer",
+          "description": "Weekly study goal in minutes (30-2400)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "code",
+        "color",
+        "weeklyTargetMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Assignment, reading, or exam prep task linked to a subject.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner user UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Parent subject ID owned by the same user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "priority": {
+          "type": "string",
+          "description": "Task urgency level.",
+          "enum": ["high", "medium", "low"]
+        },
+        "deadline": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completion state."
+        },
+        "completedDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD when completed, or empty string.",
+          "maxLength": 10,
+          "pattern": "^(|\\d{4}-\\d{2}-\\d{2})$"
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated effort in minutes (5-600)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional task notes.",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subjectId",
+        "priority",
+        "deadline",
+        "completed",
+        "completedDate",
+        "estimatedMinutes",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Recorded Pomodoro focus or break session.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner user UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Optional subject ID or empty string.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "taskId": {
+          "type": "string",
+          "description": "Optional task ID or empty string.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "mode": {
+          "type": "string",
+          "description": "Session mode.",
+          "enum": ["focus", "break", "longBreak"]
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Session length in minutes (1-180)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was recorded."
+        }
+      },
+      "required": [
+        "ownerId",
+        "subjectId",
+        "taskId",
+        "mode",
+        "durationMinutes",
+        "dateKey",
+        "completedAt"
+      ]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Upcoming exam or milestone countdown tracked by the student.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner user UID matching request.auth.uid.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Exam label (e.g. Midterm, Final Exam).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Optional parent subject ID or empty string.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "examDate": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "subjectId",
+        "examDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Personalised preferences and daily study targets for a student."
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Subjects created and tracked by the student."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Assignments and study tasks linked to the student's subjects."
+    },
+    "/users/{userId}/focusSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "Completed Pomodoro focus and break sessions."
+    },
+    "/users/{userId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/Exam" },
+      "description": "Upcoming exams and countdowns tracked by the student."
+    }
+  }
+}

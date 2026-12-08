@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="paper" data-density="comfortable" data-motion="system" data-text-size="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyOS — Student Productivity Operating System</title>
+    <meta name="description" content="A personal productivity operating system for students uniting tasks, subjects, Pomodoro focus sessions, and study analytics." />
+    <meta property="og:title" content="StudyOS — Student Productivity Operating System" />
+    <meta property="og:description" content="A personal productivity operating system for students uniting tasks, subjects, Pomodoro focus sessions, and study analytics." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%231448CC'/%3E%3Cpath d='M10 13.5C10 10.5 13 9 17.5 9H24.5C22.5 12.2 20 13.5 16.5 14.5C13.8 15.2 12.5 16.2 12.5 17.6C12.5 19.2 14.2 19.9 17.8 20.5C22.8 21.3 26 22.8 26 26.2C26 29.3 22.8 31 17.8 31H10.5C12.6 27.6 15.2 26.2 18.8 25.2C21.6 24.4 22.9 23.4 22.9 22C22.9 20.4 21 19.7 17.3 19.1C12.5 18.3 10 16.7 10 13.5Z' fill='%23FFFFFF'/%3E%3Ccircle cx='27' cy='9.5' r='3.5' fill='%23F59E0B' stroke='%231448CC' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        var DARK = { midnight: true, aurora: true, espresso: true, 'contrast-dark': true };
+        var VALID = {
+          paper: true,
+          sage: true,
+          latte: true,
+          ocean: true,
+          tangerine: true,
+          cerise: true,
+          midnight: true,
+          aurora: true,
+          espresso: true,
+          'contrast-light': true,
+          'contrast-dark': true
+        };
+        try {
+          var raw = localStorage.getItem('studyos_workspace_v1');
+          var prefs = raw ? JSON.parse(raw).preferences : null;
+          var prefTheme =
+            localStorage.getItem('studyos_theme') ||
+            (prefs && prefs.theme) ||
+            'paper';
+          if (prefTheme === 'light') prefTheme = 'paper';
+          if (prefTheme === 'dark') prefTheme = 'midnight';
+          if (prefTheme === 'lavender') prefTheme = 'cerise';
+
+          var resolved = prefTheme;
+          if (prefTheme === 'system' || !VALID[prefTheme]) {
+            var prefersDark =
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var prefersContrast =
+              window.matchMedia &&
+              window.matchMedia('(prefers-contrast: more)').matches;
+            if (prefersContrast) {
+              resolved = prefersDark ? 'contrast-dark' : 'contrast-light';
+            } else {
+              resolved = prefersDark ? 'midnight' : 'paper';
+            }
+          }
+
+          var root = document.documentElement;
+          root.dataset.theme = resolved;
+          if (DARK[resolved]) root.classList.add('dark');
+          else root.classList.remove('dark');
+
+          if (prefs && prefs.density) root.dataset.density = prefs.density;
+          if (prefs && prefs.motionPref) root.dataset.motion = prefs.motionPref;
+          if (prefs && prefs.textSize) root.dataset.textSize = prefs.textSize;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'paper';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
